@@ -1,22 +1,20 @@
-# LocalLibrary — Django practice project
+# LocalLibrary — Django catalogue application
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Django](https://img.shields.io/badge/Django-5.0-092E20)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Django](https://img.shields.io/badge/Django-5.0-092E20) ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
-A minimal Django 5 application scaffold for a local library catalogue, created as a
-learning project with `django-admin startproject`.
+A small but complete Django 5 application that manages a library catalogue: books, their
+authors and genres, and the individual physical copies. It grew out of the MDN *LocalLibrary*
+tutorial and is now a working reference app with models, admin, views, templates and tests.
 
-## Current state
+## Features
 
-| Part | Status |
-| --- | --- |
-| Project configuration (`locallibrary/settings.py`, `urls.py`, `asgi.py`, `wsgi.py`) | Complete, runs |
-| `catalog` app registration | Complete (`catalog.apps.CatalogConfig`) |
-| Models (author, book, genre, book instance) | **Not implemented** — `models.py` is the generated stub |
-| Views, URLs, templates | **Not implemented** — stubs only |
-| Admin registration | **Not implemented** |
-
-In short: the project runs, but the catalogue features are still to be written. This README
-describes it as it is rather than as it will be.
+- **Models** — `Author`, `Genre`, `Book` and `BookInstance` (a UUID-keyed copy with a loan
+  status), with a committed migration.
+- **Admin** — every model is registered; books show their copies inline and copies are
+  filterable by status and due date.
+- **Views & templates** — a home page with catalogue counts, a paginated book list, a book
+  detail page (with its copies) and the same for authors.
+- **Tests** — model and view tests that run against a temporary database.
 
 ## Requirements
 
@@ -31,11 +29,28 @@ python -m pip install -r requirements.txt
 
 ```bash
 python manage.py migrate
+python manage.py createsuperuser   # optional, for the admin
 python manage.py runserver
 ```
 
-Then open <http://127.0.0.1:8000/>. The database file (`db.sqlite3`) is created on first
-migrate and is intentionally **not** tracked in git.
+Then open:
+
+- <http://127.0.0.1:8000/> — the catalogue home page
+- <http://127.0.0.1:8000/books/> — book list
+- <http://127.0.0.1:8000/authors/> — author list
+- <http://127.0.0.1:8000/admin/> — admin (after `createsuperuser`)
+
+The database file (`db.sqlite3`) is created on first migrate and is intentionally **not**
+tracked in git.
+
+## Run the tests
+
+```bash
+python manage.py test
+```
+
+CI also runs `python manage.py check` and `makemigrations --check --dry-run`, so the models
+and migrations can never drift apart.
 
 ## Project structure
 
@@ -43,19 +58,21 @@ migrate and is intentionally **not** tracked in git.
 locallibrary/
   manage.py
   locallibrary/     # settings, URLs, WSGI/ASGI entry points
-  catalog/          # the application: models, views, urls, admin, migrations
+  catalog/          # the application
+    models.py       # Author, Genre, Book, BookInstance
+    admin.py        # admin registration
+    views.py        # home + list/detail generic views
+    urls.py         # app routes (namespace: catalog)
+    migrations/     # 0001_initial
+    templates/catalog/   # base, index, book/author list & detail, pagination
+    tests.py        # model and view tests
 ```
 
 ## Notes
 
 - `SECRET_KEY` and `DEBUG=True` in `settings.py` are development defaults. Move them to
   environment variables before deploying.
-- Tests: `python manage.py test` runs the (currently empty) test suite.
-
-## Next steps
-
-Define the catalogue models, register them in the admin, add list/detail views and
-templates, then cover the models and views with tests.
+- `ALLOWED_HOSTS` is empty; add your host before running outside local development.
 
 ## License
 

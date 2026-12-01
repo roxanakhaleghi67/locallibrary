@@ -1,0 +1,16 @@
+{% extends "catalog/base_generic.html" %}
+
+{% block title %}Local Library — Home{% endblock %}
+
+{% block content %}
+  <h2>Library overview</h2>
+  <p>The catalogue currently contains:</p>
+  <ul>
+    <li><strong>Books:</strong> {{ num_books }}</li>
+    <li><strong>Genres:</strong> {{ num_genres }}</li>
+    <li><strong>Copies:</strong> {{ num_instances }} ({{ num_instances_available }} available)</li>
+    <li><strong>Authors:</strong> {{ num_authors }}</li>
+  </ul>
+  <p class="muted">Browse the <a href="{% url 'catalog:books' %}">book list</a> or the
+    <a href="{% url 'catalog:authors' %}">author list</a>.</p>
+{% endblock %}

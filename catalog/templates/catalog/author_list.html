@@ -1,0 +1,17 @@
+{% extends "catalog/base_generic.html" %}
+
+{% block title %}Author list{% endblock %}
+
+{% block content %}
+  <h2>Author list</h2>
+  {% if author_list %}
+    <ul>
+      {% for author in author_list %}
+        <li><a href="{{ author.get_absolute_url }}">{{ author }}</a></li>
+      {% endfor %}
+    </ul>
+    {% include "catalog/pagination.html" %}
+  {% else %}
+    <p>There are no authors in the library.</p>
+  {% endif %}
+{% endblock %}
